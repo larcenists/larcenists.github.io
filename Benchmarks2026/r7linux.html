@@ -1,0 +1,5805 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <link href="../default.css" rel="stylesheet" type="text/css" />
+    <link href="../benchmarks.css" rel="stylesheet" type="text/css" />
+    <link rev="made" href="mailto:larceny@ccs.neu.edu" />
+    <title>
+      The Larceny Project -- R7RS Benchmarks
+    </title>
+    <style type="text/css">
+      .red    { color: red; }
+    </style>
+  </head>
+
+<body>
+
+<!-- start header -->
+<div id="strip1">&nbsp;</div>
+<div id="strip2">&nbsp;</div>
+<div id="header">
+  <div id="logo">
+    <h1><a href="#">
+        <img src="images/larceny.png" alt="The Larceny Project"/>
+        </a>
+    </h1>
+  </div>
+</div>
+<!-- end header -->
+
+<!-- start page -->
+
+<div id="page">
+<!-- start content -->
+<div id="content">
+
+
+<div class="post">
+<h2 class="title">Benchmarks (R7RS)</h2>
+
+<div class="entry">
+<p>
+<!--
+<em><b>DRAFT:</b> not for distribution.</em>
+<br />
+<br />
+-->
+<em>Timings last updated 21 November 2026.</em>
+<br />
+<em>Last updated 7 November 2026.</em>
+</p>
+<p>
+<a href="../benchmarksAboutR7.html">These benchmarks</a>
+are portable R7RS top-level programs.
+</p>
+<p>
+Benchmarked on a 3.6 GHz Intel i7-4790 running Ubuntu Linux.
+The numbers show run time in seconds (except for the
+<code><a href="../benchmarksAboutR7.html#geometricMean">geometricMean</a></code>
+pseudo-benchmark, whose numbers show average run time
+normalized to the fastest systems).
+The bars show relative performance; longer is better.
+</p>
+</div>
+
+<div class="entry">
+  <p>
+    The geometric mean is meaningful only for the seven configurations
+    of Larceny whose timings are reported here.
+    Most of the other systems failed to complete at
+    least some benchmarks because they did not implement
+    all of the Red and Tangerine editions,
+    or were unable to complete a benchmark within the time allowed.
+    (Larceny's regional collectors were unable to complete the
+    <code>hashtable0</code> benchmark within the time allowed,
+    because they move objects so often that hashing on an object's
+    current address leads to a great deal of re-hashing.)
+  </p>
+  <p>
+    Furthermore, I have been unable to get the latest versions
+    of Gambit, Kawa, and Sagittarius to work on my benchmarking
+    machine.
+    The latest versions are likely to be faster, and are
+    more likely to support Red and Tangerine editions.
+  </p>
+<!--
+  <p>
+    There are about half a dozen other implementations
+    of the R7RS that I'd like to benchmark but haven't
+    yet installed on my Linux machine.  I will probably
+    have better luck installing recent implementations
+    on my MacBook Air.
+  <p>
+-->
+</div>
+
+
+
+
+<table class="benchmarks">
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#geometricMean">geometricMean</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    1.572</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    2.007</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    1.957</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    2.495</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>     1.93</td>
+<td class="bar"><div class="larceny" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    2.488</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    2.912</td>
+<td class="bar"><div class="petit" style="width: 54%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#browse">browse:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   12.075</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   12.694</td>
+<td class="bar"><div class="larceny" style="width: 93%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>     14.3</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   15.171</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   14.755</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    16.48</td>
+<td class="bar"><div class="larceny" style="width: 72%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   23.706</td>
+<td class="bar"><div class="petit" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   60.213</td>
+<td class="bar"><div class="chicken" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   45.655</td>
+<td class="bar"><div class="cyclone" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   79.535</td>
+<td class="bar"><div class="gauche" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  181.516</td>
+<td class="bar"><div class="kawa" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  344.409</td>
+<td class="bar"><div class="picrin" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    11.86</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>    81.56</td>
+<td class="bar"><div class="sagittarius" style="width: 15%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#deriv">deriv:100000000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   27.495</td>
+<td class="bar"><div class="larceny" style="width: 58%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   23.545</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   32.972</td>
+<td class="bar"><div class="larceny" style="width: 48%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   32.977</td>
+<td class="bar"><div class="larceny" style="width: 48%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   30.693</td>
+<td class="bar"><div class="larceny" style="width: 52%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   31.361</td>
+<td class="bar"><div class="larceny" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   65.753</td>
+<td class="bar"><div class="petit" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   60.878</td>
+<td class="bar"><div class="chicken" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   59.549</td>
+<td class="bar"><div class="cyclone" style="width: 27%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  258.975</td>
+<td class="bar"><div class="gauche" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   15.836</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  206.099</td>
+<td class="bar"><div class="sagittarius" style="width: 8%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#destruc">destruc:600:50:20000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   13.571</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   13.627</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   17.416</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   17.755</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   16.819</td>
+<td class="bar"><div class="larceny" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   17.328</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   27.465</td>
+<td class="bar"><div class="petit" style="width: 49%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  306.663</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   48.171</td>
+<td class="bar"><div class="chicken" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>  103.112</td>
+<td class="bar"><div class="cyclone" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  110.343</td>
+<td class="bar"><div class="gauche" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  260.274</td>
+<td class="bar"><div class="kawa" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>   449.33</td>
+<td class="bar"><div class="picrin" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    16.77</td>
+<td class="bar"><div class="plt" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  106.128</td>
+<td class="bar"><div class="sagittarius" style="width: 13%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#diviter">diviter:1000:5000000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   16.265</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    16.05</td>
+<td class="bar"><div class="larceny" style="width: 89%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   17.412</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   17.776</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   15.963</td>
+<td class="bar"><div class="larceny" style="width: 89%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   18.008</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   24.205</td>
+<td class="bar"><div class="petit" style="width: 59%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   194.41</td>
+<td class="bar"><div class="chibi" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   14.251</td>
+<td class="bar"><div class="chicken" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    23.31</td>
+<td class="bar"><div class="cyclone" style="width: 61%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   84.889</td>
+<td class="bar"><div class="gauche" style="width: 17%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  203.704</td>
+<td class="bar"><div class="kawa" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  271.966</td>
+<td class="bar"><div class="picrin" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   16.873</td>
+<td class="bar"><div class="plt" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   99.054</td>
+<td class="bar"><div class="sagittarius" style="width: 14%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#divrec">divrec:1000:5000000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   27.015</td>
+<td class="bar"><div class="larceny" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   27.675</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   24.742</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   26.028</td>
+<td class="bar"><div class="larceny" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   23.536</td>
+<td class="bar"><div class="larceny" style="width: 93%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   26.355</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    44.61</td>
+<td class="bar"><div class="petit" style="width: 49%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  188.671</td>
+<td class="bar"><div class="chibi" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   46.297</td>
+<td class="bar"><div class="chicken" style="width: 47%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   47.394</td>
+<td class="bar"><div class="cyclone" style="width: 46%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  110.124</td>
+<td class="bar"><div class="gauche" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  206.305</td>
+<td class="bar"><div class="kawa" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  389.443</td>
+<td class="bar"><div class="picrin" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   21.868</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  106.957</td>
+<td class="bar"><div class="sagittarius" style="width: 20%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#puzzle">puzzle:5000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    17.82</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   17.724</td>
+<td class="bar"><div class="larceny" style="width: 75%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   23.369</td>
+<td class="bar"><div class="larceny" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   23.441</td>
+<td class="bar"><div class="larceny" style="width: 56%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   23.335</td>
+<td class="bar"><div class="larceny" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   23.429</td>
+<td class="bar"><div class="larceny" style="width: 56%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   26.636</td>
+<td class="bar"><div class="petit" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   84.876</td>
+<td class="bar"><div class="chicken" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   82.365</td>
+<td class="bar"><div class="cyclone" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  117.526</td>
+<td class="bar"><div class="gauche" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  543.698</td>
+<td class="bar"><div class="kawa" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   13.221</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  158.155</td>
+<td class="bar"><div class="sagittarius" style="width: 8%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#triangl">triangl:22:1:250</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   12.062</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   12.122</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    17.44</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   17.573</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   17.448</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   17.517</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   22.755</td>
+<td class="bar"><div class="petit" style="width: 52%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   303.65</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   75.156</td>
+<td class="bar"><div class="chicken" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   55.117</td>
+<td class="bar"><div class="cyclone" style="width: 21%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   92.768</td>
+<td class="bar"><div class="gauche" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  379.141</td>
+<td class="bar"><div class="kawa" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   11.823</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  106.234</td>
+<td class="bar"><div class="sagittarius" style="width: 11%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#tak">tak:42:20:11:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    2.724</td>
+<td class="bar"><div class="larceny" style="width: 93%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>     2.74</td>
+<td class="bar"><div class="larceny" style="width: 92%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    4.028</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    4.031</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    3.181</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    4.037</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    6.907</td>
+<td class="bar"><div class="petit" style="width: 37%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   68.485</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   27.561</td>
+<td class="bar"><div class="chicken" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    22.74</td>
+<td class="bar"><div class="cyclone" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+<td>  510.498</td>
+<td class="bar"><div class="foment" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   35.563</td>
+<td class="bar"><div class="gauche" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   93.677</td>
+<td class="bar"><div class="kawa" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  141.008</td>
+<td class="bar"><div class="picrin" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    2.527</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>    40.74</td>
+<td class="bar"><div class="sagittarius" style="width: 6%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#takl">takl:42:20:11:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   37.677</td>
+<td class="bar"><div class="larceny" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   38.221</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   33.365</td>
+<td class="bar"><div class="larceny" style="width: 94%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   32.333</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    32.07</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   32.018</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   83.116</td>
+<td class="bar"><div class="petit" style="width: 38%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   94.719</td>
+<td class="bar"><div class="chicken" style="width: 33%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   65.509</td>
+<td class="bar"><div class="cyclone" style="width: 48%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  479.112</td>
+<td class="bar"><div class="gauche" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   31.479</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  473.458</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#ntakl">ntakl:42:20:11:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   38.772</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   40.464</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   31.812</td>
+<td class="bar"><div class="larceny" style="width: 94%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   29.863</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   29.763</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   29.909</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   83.595</td>
+<td class="bar"><div class="petit" style="width: 36%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   575.37</td>
+<td class="bar"><div class="chibi" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   94.723</td>
+<td class="bar"><div class="chicken" style="width: 31%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   65.485</td>
+<td class="bar"><div class="cyclone" style="width: 45%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  438.334</td>
+<td class="bar"><div class="gauche" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   31.545</td>
+<td class="bar"><div class="plt" style="width: 94%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  439.602</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#cpstak">cpstak:42:20:11:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    7.309</td>
+<td class="bar"><div class="larceny" style="width: 73%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    5.946</td>
+<td class="bar"><div class="larceny" style="width: 90%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    6.818</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    6.955</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    6.821</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    6.924</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   16.824</td>
+<td class="bar"><div class="petit" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  246.196</td>
+<td class="bar"><div class="chibi" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   33.445</td>
+<td class="bar"><div class="chicken" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   29.668</td>
+<td class="bar"><div class="cyclone" style="width: 18%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  158.875</td>
+<td class="bar"><div class="gauche" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  158.678</td>
+<td class="bar"><div class="picrin" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    5.324</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  103.231</td>
+<td class="bar"><div class="sagittarius" style="width: 5%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#ctak">ctak:32:16:8:5</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   13.849</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   12.611</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   37.336</td>
+<td class="bar"><div class="larceny" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   37.748</td>
+<td class="bar"><div class="larceny" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   38.869</td>
+<td class="bar"><div class="larceny" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   39.303</td>
+<td class="bar"><div class="larceny" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   20.647</td>
+<td class="bar"><div class="petit" style="width: 47%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   19.408</td>
+<td class="bar"><div class="chicken" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>     9.61</td>
+<td class="bar"><div class="cyclone" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   99.064</td>
+<td class="bar"><div class="gauche" style="width: 10%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    9.818</td>
+<td class="bar"><div class="plt" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   68.665</td>
+<td class="bar"><div class="sagittarius" style="width: 14%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#fib">fib:40:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    7.662</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>     7.86</td>
+<td class="bar"><div class="larceny" style="width: 86%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   10.198</td>
+<td class="bar"><div class="larceny" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    10.06</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   10.057</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   10.173</td>
+<td class="bar"><div class="larceny" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    19.96</td>
+<td class="bar"><div class="petit" style="width: 34%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   108.22</td>
+<td class="bar"><div class="chibi" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   72.399</td>
+<td class="bar"><div class="chicken" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   55.641</td>
+<td class="bar"><div class="cyclone" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   87.768</td>
+<td class="bar"><div class="gauche" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  298.002</td>
+<td class="bar"><div class="kawa" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  322.743</td>
+<td class="bar"><div class="picrin" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    6.742</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   92.324</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#fibc">fibc:40:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   20.741</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   19.602</td>
+<td class="bar"><div class="larceny" style="width: 87%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>     60.2</td>
+<td class="bar"><div class="larceny" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   60.495</td>
+<td class="bar"><div class="larceny" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   62.526</td>
+<td class="bar"><div class="larceny" style="width: 27%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   63.046</td>
+<td class="bar"><div class="larceny" style="width: 27%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   31.491</td>
+<td class="bar"><div class="petit" style="width: 54%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   45.619</td>
+<td class="bar"><div class="chicken" style="width: 37%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   31.009</td>
+<td class="bar"><div class="cyclone" style="width: 55%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  212.104</td>
+<td class="bar"><div class="gauche" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   17.037</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  173.659</td>
+<td class="bar"><div class="sagittarius" style="width: 10%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#fibfp">fibfp:40.0:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   31.616</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   28.848</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    32.86</td>
+<td class="bar"><div class="larceny" style="width: 73%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   32.399</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   31.622</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   31.291</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   81.409</td>
+<td class="bar"><div class="petit" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  336.015</td>
+<td class="bar"><div class="chibi" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   82.583</td>
+<td class="bar"><div class="chicken" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   73.922</td>
+<td class="bar"><div class="cyclone" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   125.67</td>
+<td class="bar"><div class="gauche" style="width: 19%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>    303.3</td>
+<td class="bar"><div class="kawa" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>   349.19</td>
+<td class="bar"><div class="picrin" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   23.998</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  132.589</td>
+<td class="bar"><div class="sagittarius" style="width: 18%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#sum">sum:1000:5000000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    6.855</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    7.061</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    7.889</td>
+<td class="bar"><div class="larceny" style="width: 87%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    7.761</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    7.762</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    7.762</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   15.497</td>
+<td class="bar"><div class="petit" style="width: 44%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  170.517</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    79.16</td>
+<td class="bar"><div class="chicken" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   56.304</td>
+<td class="bar"><div class="cyclone" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   86.238</td>
+<td class="bar"><div class="gauche" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   577.81</td>
+<td class="bar"><div class="kawa" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  273.753</td>
+<td class="bar"><div class="picrin" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>     7.72</td>
+<td class="bar"><div class="plt" style="width: 89%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  126.309</td>
+<td class="bar"><div class="sagittarius" style="width: 5%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#sumfp">sumfp:1000000.0:5000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   42.929</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   39.056</td>
+<td class="bar"><div class="larceny" style="width: 86%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   48.964</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    49.61</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   44.606</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   45.201</td>
+<td class="bar"><div class="larceny" style="width: 75%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>  107.544</td>
+<td class="bar"><div class="petit" style="width: 31%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  596.958</td>
+<td class="bar"><div class="chibi" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   99.292</td>
+<td class="bar"><div class="chicken" style="width: 34%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   84.675</td>
+<td class="bar"><div class="cyclone" style="width: 40%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  120.909</td>
+<td class="bar"><div class="gauche" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  311.686</td>
+<td class="bar"><div class="picrin" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   33.758</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  190.205</td>
+<td class="bar"><div class="sagittarius" style="width: 18%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#fft">fft:65536:1000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   41.592</td>
+<td class="bar"><div class="larceny" style="width: 59%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   66.584</td>
+<td class="bar"><div class="larceny" style="width: 37%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   37.163</td>
+<td class="bar"><div class="larceny" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   97.047</td>
+<td class="bar"><div class="larceny" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   39.697</td>
+<td class="bar"><div class="larceny" style="width: 62%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>  122.526</td>
+<td class="bar"><div class="larceny" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   54.203</td>
+<td class="bar"><div class="petit" style="width: 45%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  407.578</td>
+<td class="bar"><div class="chibi" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   69.899</td>
+<td class="bar"><div class="chicken" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    87.48</td>
+<td class="bar"><div class="gauche" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  320.192</td>
+<td class="bar"><div class="picrin" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   24.528</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   63.673</td>
+<td class="bar"><div class="sagittarius" style="width: 39%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#mbrot">mbrot:1000:25</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    5.239</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   11.392</td>
+<td class="bar"><div class="larceny" style="width: 45%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   11.275</td>
+<td class="bar"><div class="larceny" style="width: 46%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   11.606</td>
+<td class="bar"><div class="larceny" style="width: 44%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   11.258</td>
+<td class="bar"><div class="larceny" style="width: 46%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   11.622</td>
+<td class="bar"><div class="larceny" style="width: 44%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   17.575</td>
+<td class="bar"><div class="petit" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  148.585</td>
+<td class="bar"><div class="chibi" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    9.436</td>
+<td class="bar"><div class="chicken" style="width: 54%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   10.376</td>
+<td class="bar"><div class="cyclone" style="width: 49%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   17.221</td>
+<td class="bar"><div class="gauche" style="width: 30%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   79.988</td>
+<td class="bar"><div class="kawa" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>   45.412</td>
+<td class="bar"><div class="picrin" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    5.132</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   41.188</td>
+<td class="bar"><div class="sagittarius" style="width: 12%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#mbrotZ">mbrotZ:1000:25</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   18.151</td>
+<td class="bar"><div class="larceny" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   26.292</td>
+<td class="bar"><div class="larceny" style="width: 17%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   28.643</td>
+<td class="bar"><div class="larceny" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   28.964</td>
+<td class="bar"><div class="larceny" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   28.177</td>
+<td class="bar"><div class="larceny" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   28.849</td>
+<td class="bar"><div class="larceny" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   30.309</td>
+<td class="bar"><div class="petit" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  296.869</td>
+<td class="bar"><div class="chibi" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   23.787</td>
+<td class="bar"><div class="chicken" style="width: 19%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   13.019</td>
+<td class="bar"><div class="cyclone" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   29.932</td>
+<td class="bar"><div class="gauche" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   80.576</td>
+<td class="bar"><div class="kawa" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    4.554</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   60.694</td>
+<td class="bar"><div class="sagittarius" style="width: 8%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#nucleic">nucleic:200</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   13.346</td>
+<td class="bar"><div class="larceny" style="width: 59%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   14.878</td>
+<td class="bar"><div class="larceny" style="width: 53%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   11.861</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   13.796</td>
+<td class="bar"><div class="larceny" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   11.986</td>
+<td class="bar"><div class="larceny" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    13.99</td>
+<td class="bar"><div class="larceny" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>     25.0</td>
+<td class="bar"><div class="petit" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  217.586</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    19.58</td>
+<td class="bar"><div class="chicken" style="width: 40%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   16.439</td>
+<td class="bar"><div class="cyclone" style="width: 48%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   66.362</td>
+<td class="bar"><div class="gauche" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  117.135</td>
+<td class="bar"><div class="kawa" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    7.919</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   87.018</td>
+<td class="bar"><div class="sagittarius" style="width: 9%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#pi">pi:50:500:50:500</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>  140.389</td>
+<td class="bar"><div class="larceny" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>  140.048</td>
+<td class="bar"><div class="larceny" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>  210.983</td>
+<td class="bar"><div class="larceny" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>  211.879</td>
+<td class="bar"><div class="larceny" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>  208.746</td>
+<td class="bar"><div class="larceny" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>  209.651</td>
+<td class="bar"><div class="larceny" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>  188.129</td>
+<td class="bar"><div class="petit" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    2.897</td>
+<td class="bar"><div class="chicken" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   15.249</td>
+<td class="bar"><div class="cyclone" style="width: 19%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   14.961</td>
+<td class="bar"><div class="gauche" style="width: 19%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    3.131</td>
+<td class="bar"><div class="plt" style="width: 93%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   32.328</td>
+<td class="bar"><div class="sagittarius" style="width: 9%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#chudnovsky">chudnovsky:50:500:50:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   94.431</td>
+<td class="bar"><div class="larceny" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   94.219</td>
+<td class="bar"><div class="larceny" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>  128.671</td>
+<td class="bar"><div class="larceny" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>  129.521</td>
+<td class="bar"><div class="larceny" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>  128.235</td>
+<td class="bar"><div class="larceny" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>  129.331</td>
+<td class="bar"><div class="larceny" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   125.81</td>
+<td class="bar"><div class="petit" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    3.582</td>
+<td class="bar"><div class="chicken" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   15.698</td>
+<td class="bar"><div class="cyclone" style="width: 18%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    9.801</td>
+<td class="bar"><div class="gauche" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    2.818</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   17.596</td>
+<td class="bar"><div class="sagittarius" style="width: 16%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#pnpoly">pnpoly:2000000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>     9.08</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    8.879</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    9.631</td>
+<td class="bar"><div class="larceny" style="width: 92%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    9.686</td>
+<td class="bar"><div class="larceny" style="width: 92%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   10.701</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   10.785</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    13.93</td>
+<td class="bar"><div class="petit" style="width: 64%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   320.72</td>
+<td class="bar"><div class="chibi" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   34.751</td>
+<td class="bar"><div class="chicken" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   35.823</td>
+<td class="bar"><div class="cyclone" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    34.45</td>
+<td class="bar"><div class="gauche" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  211.666</td>
+<td class="bar"><div class="kawa" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    9.241</td>
+<td class="bar"><div class="plt" style="width: 96%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   45.046</td>
+<td class="bar"><div class="sagittarius" style="width: 20%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#ray">ray:250</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   17.393</td>
+<td class="bar"><div class="larceny" style="width: 95%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   16.558</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   39.235</td>
+<td class="bar"><div class="larceny" style="width: 42%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   39.461</td>
+<td class="bar"><div class="larceny" style="width: 42%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    26.64</td>
+<td class="bar"><div class="larceny" style="width: 62%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   26.909</td>
+<td class="bar"><div class="larceny" style="width: 62%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   57.293</td>
+<td class="bar"><div class="petit" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   28.264</td>
+<td class="bar"><div class="chicken" style="width: 59%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   26.372</td>
+<td class="bar"><div class="cyclone" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   93.028</td>
+<td class="bar"><div class="gauche" style="width: 18%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  197.949</td>
+<td class="bar"><div class="kawa" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  302.315</td>
+<td class="bar"><div class="picrin" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   25.272</td>
+<td class="bar"><div class="plt" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  118.271</td>
+<td class="bar"><div class="sagittarius" style="width: 14%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#simplex">simplex:5000000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   24.105</td>
+<td class="bar"><div class="larceny" style="width: 53%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   22.006</td>
+<td class="bar"><div class="larceny" style="width: 58%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   45.757</td>
+<td class="bar"><div class="larceny" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   45.783</td>
+<td class="bar"><div class="larceny" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   32.213</td>
+<td class="bar"><div class="larceny" style="width: 40%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   33.358</td>
+<td class="bar"><div class="larceny" style="width: 38%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   62.984</td>
+<td class="bar"><div class="petit" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   55.737</td>
+<td class="bar"><div class="chicken" style="width: 23%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>  101.777</td>
+<td class="bar"><div class="cyclone" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  154.151</td>
+<td class="bar"><div class="gauche" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  345.536</td>
+<td class="bar"><div class="kawa" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>    564.6</td>
+<td class="bar"><div class="picrin" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   12.837</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  149.228</td>
+<td class="bar"><div class="sagittarius" style="width: 9%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#ack">ack:3:13:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    8.767</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   78.536</td>
+<td class="bar"><div class="larceny" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   10.196</td>
+<td class="bar"><div class="larceny" style="width: 86%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>  119.928</td>
+<td class="bar"><div class="larceny" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   10.189</td>
+<td class="bar"><div class="larceny" style="width: 86%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>  115.015</td>
+<td class="bar"><div class="larceny" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   13.583</td>
+<td class="bar"><div class="petit" style="width: 65%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   98.782</td>
+<td class="bar"><div class="chibi" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   89.213</td>
+<td class="bar"><div class="chicken" style="width: 10%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   76.176</td>
+<td class="bar"><div class="cyclone" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  183.312</td>
+<td class="bar"><div class="gauche" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    9.155</td>
+<td class="bar"><div class="plt" style="width: 96%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  132.041</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#array1">array1:1000000:1000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    9.025</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   10.585</td>
+<td class="bar"><div class="larceny" style="width: 59%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    6.321</td>
+<td class="bar"><div class="larceny" style="width: 99%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   10.858</td>
+<td class="bar"><div class="larceny" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    6.233</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    11.78</td>
+<td class="bar"><div class="larceny" style="width: 53%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   10.797</td>
+<td class="bar"><div class="petit" style="width: 58%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   84.916</td>
+<td class="bar"><div class="chibi" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   25.251</td>
+<td class="bar"><div class="chicken" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   42.686</td>
+<td class="bar"><div class="gauche" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  393.283</td>
+<td class="bar"><div class="kawa" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  264.302</td>
+<td class="bar"><div class="picrin" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   14.673</td>
+<td class="bar"><div class="plt" style="width: 42%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>    57.94</td>
+<td class="bar"><div class="sagittarius" style="width: 11%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#string">string:500000:500</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   19.235</td>
+<td class="bar"><div class="larceny" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   57.783</td>
+<td class="bar"><div class="larceny" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    75.61</td>
+<td class="bar"><div class="larceny" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>  162.535</td>
+<td class="bar"><div class="larceny" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   79.216</td>
+<td class="bar"><div class="larceny" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>  170.496</td>
+<td class="bar"><div class="larceny" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   16.867</td>
+<td class="bar"><div class="petit" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   85.469</td>
+<td class="bar"><div class="chibi" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    2.912</td>
+<td class="bar"><div class="chicken" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    1.737</td>
+<td class="bar"><div class="cyclone" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+<td>   13.024</td>
+<td class="bar"><div class="foment" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    5.272</td>
+<td class="bar"><div class="gauche" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   86.519</td>
+<td class="bar"><div class="kawa" style="width: 0%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>     0.24</td>
+<td class="bar"><div class="picrin" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   13.287</td>
+<td class="bar"><div class="plt" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>    9.689</td>
+<td class="bar"><div class="sagittarius" style="width: 2%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#sum1">sum1:100</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   14.612</td>
+<td class="bar"><div class="larceny" style="width: 21%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   14.279</td>
+<td class="bar"><div class="larceny" style="width: 21%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   20.082</td>
+<td class="bar"><div class="larceny" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   20.218</td>
+<td class="bar"><div class="larceny" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   19.881</td>
+<td class="bar"><div class="larceny" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   22.162</td>
+<td class="bar"><div class="larceny" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   25.266</td>
+<td class="bar"><div class="petit" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  323.275</td>
+<td class="bar"><div class="chibi" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   59.177</td>
+<td class="bar"><div class="chicken" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>     3.03</td>
+<td class="bar"><div class="cyclone" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+<td>   21.175</td>
+<td class="bar"><div class="foment" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    5.594</td>
+<td class="bar"><div class="gauche" style="width: 54%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>    5.965</td>
+<td class="bar"><div class="kawa" style="width: 51%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>   23.472</td>
+<td class="bar"><div class="picrin" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   66.842</td>
+<td class="bar"><div class="plt" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   22.354</td>
+<td class="bar"><div class="sagittarius" style="width: 14%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#cat">cat:100</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    7.225</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    7.196</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    8.677</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    8.585</td>
+<td class="bar"><div class="larceny" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>     8.56</td>
+<td class="bar"><div class="larceny" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>     8.57</td>
+<td class="bar"><div class="larceny" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    9.712</td>
+<td class="bar"><div class="petit" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   71.778</td>
+<td class="bar"><div class="chibi" style="width: 10%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   57.435</td>
+<td class="bar"><div class="chicken" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   30.413</td>
+<td class="bar"><div class="cyclone" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+<td>  356.071</td>
+<td class="bar"><div class="foment" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   35.305</td>
+<td class="bar"><div class="gauche" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>    24.61</td>
+<td class="bar"><div class="kawa" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   19.032</td>
+<td class="bar"><div class="plt" style="width: 38%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  180.246</td>
+<td class="bar"><div class="sagittarius" style="width: 4%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#tail">tail:100</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   17.818</td>
+<td class="bar"><div class="larceny" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   20.417</td>
+<td class="bar"><div class="larceny" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   19.341</td>
+<td class="bar"><div class="larceny" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   24.127</td>
+<td class="bar"><div class="larceny" style="width: 10%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   19.316</td>
+<td class="bar"><div class="larceny" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   24.458</td>
+<td class="bar"><div class="larceny" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   25.905</td>
+<td class="bar"><div class="petit" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>    13.54</td>
+<td class="bar"><div class="chibi" style="width: 17%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    7.144</td>
+<td class="bar"><div class="chicken" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    2.312</td>
+<td class="bar"><div class="cyclone" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+<td>  293.305</td>
+<td class="bar"><div class="foment" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    9.688</td>
+<td class="bar"><div class="gauche" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>    4.075</td>
+<td class="bar"><div class="kawa" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    5.452</td>
+<td class="bar"><div class="plt" style="width: 42%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   32.708</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#wc">wc:inputs/bib:250</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   15.407</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   15.432</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   14.933</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   14.938</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   15.531</td>
+<td class="bar"><div class="larceny" style="width: 96%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   14.937</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   17.738</td>
+<td class="bar"><div class="petit" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   68.259</td>
+<td class="bar"><div class="chicken" style="width: 22%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   35.135</td>
+<td class="bar"><div class="cyclone" style="width: 43%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  103.375</td>
+<td class="bar"><div class="gauche" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   44.841</td>
+<td class="bar"><div class="kawa" style="width: 33%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   25.503</td>
+<td class="bar"><div class="plt" style="width: 59%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  212.386</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#read1">read1:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   18.937</td>
+<td class="bar"><div class="larceny" style="width: 44%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    21.69</td>
+<td class="bar"><div class="larceny" style="width: 39%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    23.34</td>
+<td class="bar"><div class="larceny" style="width: 36%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    25.82</td>
+<td class="bar"><div class="larceny" style="width: 33%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   23.608</td>
+<td class="bar"><div class="larceny" style="width: 36%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   25.737</td>
+<td class="bar"><div class="larceny" style="width: 33%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   34.184</td>
+<td class="bar"><div class="petit" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>  108.544</td>
+<td class="bar"><div class="chicken" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    8.394</td>
+<td class="bar"><div class="cyclone" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+<td>   38.114</td>
+<td class="bar"><div class="foment" style="width: 22%">&nbsp;</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   11.333</td>
+<td class="bar"><div class="gauche" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   10.809</td>
+<td class="bar"><div class="kawa" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>   11.793</td>
+<td class="bar"><div class="picrin" style="width: 71%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   84.441</td>
+<td class="bar"><div class="plt" style="width: 10%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   22.673</td>
+<td class="bar"><div class="sagittarius" style="width: 37%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#compiler">compiler:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   18.194</td>
+<td class="bar"><div class="larceny" style="width: 70%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   32.598</td>
+<td class="bar"><div class="larceny" style="width: 39%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   19.761</td>
+<td class="bar"><div class="larceny" style="width: 64%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   25.795</td>
+<td class="bar"><div class="larceny" style="width: 49%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   19.822</td>
+<td class="bar"><div class="larceny" style="width: 64%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   25.635</td>
+<td class="bar"><div class="larceny" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   39.445</td>
+<td class="bar"><div class="petit" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  388.921</td>
+<td class="bar"><div class="chibi" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   41.584</td>
+<td class="bar"><div class="chicken" style="width: 31%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   58.832</td>
+<td class="bar"><div class="cyclone" style="width: 22%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   101.94</td>
+<td class="bar"><div class="gauche" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   12.699</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   96.067</td>
+<td class="bar"><div class="sagittarius" style="width: 13%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#conform">conform:1000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    9.035</td>
+<td class="bar"><div class="larceny" style="width: 93%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    9.194</td>
+<td class="bar"><div class="larceny" style="width: 91%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    8.757</td>
+<td class="bar"><div class="larceny" style="width: 96%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    9.924</td>
+<td class="bar"><div class="larceny" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>     8.74</td>
+<td class="bar"><div class="larceny" style="width: 96%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   10.122</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    19.34</td>
+<td class="bar"><div class="petit" style="width: 43%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  202.873</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   28.483</td>
+<td class="bar"><div class="chicken" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   33.907</td>
+<td class="bar"><div class="cyclone" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   79.164</td>
+<td class="bar"><div class="gauche" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  279.486</td>
+<td class="bar"><div class="picrin" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    8.366</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   66.648</td>
+<td class="bar"><div class="sagittarius" style="width: 13%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#dynamic">dynamic:1000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.791</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   21.727</td>
+<td class="bar"><div class="larceny" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   11.094</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   22.565</td>
+<td class="bar"><div class="larceny" style="width: 48%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   11.306</td>
+<td class="bar"><div class="larceny" style="width: 95%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   23.238</td>
+<td class="bar"><div class="larceny" style="width: 46%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   17.195</td>
+<td class="bar"><div class="petit" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  366.338</td>
+<td class="bar"><div class="chibi" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   44.483</td>
+<td class="bar"><div class="chicken" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   17.533</td>
+<td class="bar"><div class="cyclone" style="width: 62%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   35.955</td>
+<td class="bar"><div class="gauche" style="width: 30%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>    89.03</td>
+<td class="bar"><div class="kawa" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   30.917</td>
+<td class="bar"><div class="plt" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   34.329</td>
+<td class="bar"><div class="sagittarius" style="width: 31%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#earley">earley:3</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.881</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   33.635</td>
+<td class="bar"><div class="larceny" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   11.331</td>
+<td class="bar"><div class="larceny" style="width: 96%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   41.107</td>
+<td class="bar"><div class="larceny" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   11.406</td>
+<td class="bar"><div class="larceny" style="width: 95%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   40.813</td>
+<td class="bar"><div class="larceny" style="width: 27%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   15.942</td>
+<td class="bar"><div class="petit" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   33.148</td>
+<td class="bar"><div class="chicken" style="width: 33%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   39.205</td>
+<td class="bar"><div class="cyclone" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   22.895</td>
+<td class="bar"><div class="gauche" style="width: 48%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   75.445</td>
+<td class="bar"><div class="kawa" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   34.257</td>
+<td class="bar"><div class="plt" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   24.381</td>
+<td class="bar"><div class="sagittarius" style="width: 45%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#graphs">graphs:7:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   12.828</td>
+<td class="bar"><div class="larceny" style="width: 73%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   17.206</td>
+<td class="bar"><div class="larceny" style="width: 54%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   14.807</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    16.63</td>
+<td class="bar"><div class="larceny" style="width: 56%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   15.087</td>
+<td class="bar"><div class="larceny" style="width: 62%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   16.952</td>
+<td class="bar"><div class="larceny" style="width: 55%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   28.469</td>
+<td class="bar"><div class="petit" style="width: 33%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   38.538</td>
+<td class="bar"><div class="chicken" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  254.419</td>
+<td class="bar"><div class="gauche" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    9.311</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  133.959</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#lattice">lattice:44:25</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.709</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   10.657</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   12.318</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   12.287</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   12.072</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   12.176</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   31.898</td>
+<td class="bar"><div class="petit" style="width: 30%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   54.075</td>
+<td class="bar"><div class="chicken" style="width: 17%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   79.063</td>
+<td class="bar"><div class="cyclone" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  111.104</td>
+<td class="bar"><div class="gauche" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  347.916</td>
+<td class="bar"><div class="kawa" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    9.423</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  122.698</td>
+<td class="bar"><div class="sagittarius" style="width: 8%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#matrix">matrix:5:5:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    7.924</td>
+<td class="bar"><div class="larceny" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    8.065</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   11.055</td>
+<td class="bar"><div class="larceny" style="width: 58%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   11.234</td>
+<td class="bar"><div class="larceny" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   10.837</td>
+<td class="bar"><div class="larceny" style="width: 60%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   11.127</td>
+<td class="bar"><div class="larceny" style="width: 58%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   18.098</td>
+<td class="bar"><div class="petit" style="width: 36%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  580.144</td>
+<td class="bar"><div class="chibi" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    34.34</td>
+<td class="bar"><div class="chicken" style="width: 19%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  104.847</td>
+<td class="bar"><div class="gauche" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  150.347</td>
+<td class="bar"><div class="kawa" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  312.491</td>
+<td class="bar"><div class="picrin" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    6.455</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   83.047</td>
+<td class="bar"><div class="sagittarius" style="width: 8%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#maze">maze:20:7:100000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   17.782</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   18.337</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   26.054</td>
+<td class="bar"><div class="larceny" style="width: 56%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   27.507</td>
+<td class="bar"><div class="larceny" style="width: 53%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   26.757</td>
+<td class="bar"><div class="larceny" style="width: 54%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   27.958</td>
+<td class="bar"><div class="larceny" style="width: 52%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   39.113</td>
+<td class="bar"><div class="petit" style="width: 37%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  577.113</td>
+<td class="bar"><div class="chibi" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   72.948</td>
+<td class="bar"><div class="chicken" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>  110.509</td>
+<td class="bar"><div class="cyclone" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  158.668</td>
+<td class="bar"><div class="gauche" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  239.707</td>
+<td class="bar"><div class="kawa" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   14.525</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  222.129</td>
+<td class="bar"><div class="sagittarius" style="width: 7%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#mazefun">mazefun:11:11:50000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   17.673</td>
+<td class="bar"><div class="larceny" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   17.337</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    18.58</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   19.275</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   18.636</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   18.721</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   32.003</td>
+<td class="bar"><div class="petit" style="width: 45%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  386.214</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   74.258</td>
+<td class="bar"><div class="chicken" style="width: 19%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   63.361</td>
+<td class="bar"><div class="cyclone" style="width: 23%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  125.987</td>
+<td class="bar"><div class="gauche" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  554.095</td>
+<td class="bar"><div class="kawa" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  388.534</td>
+<td class="bar"><div class="picrin" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   14.337</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  132.004</td>
+<td class="bar"><div class="sagittarius" style="width: 11%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#nqueens">nqueens:13:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    6.828</td>
+<td class="bar"><div class="larceny" style="width: 75%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    6.595</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    7.889</td>
+<td class="bar"><div class="larceny" style="width: 65%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    7.916</td>
+<td class="bar"><div class="larceny" style="width: 64%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    7.855</td>
+<td class="bar"><div class="larceny" style="width: 65%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    7.885</td>
+<td class="bar"><div class="larceny" style="width: 65%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   13.978</td>
+<td class="bar"><div class="petit" style="width: 36%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   121.72</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   33.866</td>
+<td class="bar"><div class="chicken" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   28.831</td>
+<td class="bar"><div class="cyclone" style="width: 18%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    48.07</td>
+<td class="bar"><div class="gauche" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  218.071</td>
+<td class="bar"><div class="kawa" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  133.682</td>
+<td class="bar"><div class="picrin" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    5.092</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   53.154</td>
+<td class="bar"><div class="sagittarius" style="width: 10%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#paraffins">paraffins:24:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>     9.65</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   48.944</td>
+<td class="bar"><div class="larceny" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   11.825</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   68.592</td>
+<td class="bar"><div class="larceny" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   12.186</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    73.96</td>
+<td class="bar"><div class="larceny" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   13.625</td>
+<td class="bar"><div class="petit" style="width: 71%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   28.584</td>
+<td class="bar"><div class="chicken" style="width: 34%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   14.199</td>
+<td class="bar"><div class="cyclone" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   18.839</td>
+<td class="bar"><div class="gauche" style="width: 51%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   89.536</td>
+<td class="bar"><div class="kawa" style="width: 11%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   36.056</td>
+<td class="bar"><div class="plt" style="width: 27%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   22.725</td>
+<td class="bar"><div class="sagittarius" style="width: 42%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#parsing">parsing:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   14.277</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   17.961</td>
+<td class="bar"><div class="larceny" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   20.659</td>
+<td class="bar"><div class="larceny" style="width: 43%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   24.678</td>
+<td class="bar"><div class="larceny" style="width: 36%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   20.781</td>
+<td class="bar"><div class="larceny" style="width: 43%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   24.963</td>
+<td class="bar"><div class="larceny" style="width: 36%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   28.467</td>
+<td class="bar"><div class="petit" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   53.841</td>
+<td class="bar"><div class="chicken" style="width: 17%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   71.099</td>
+<td class="bar"><div class="cyclone" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    8.981</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   94.985</td>
+<td class="bar"><div class="sagittarius" style="width: 9%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#peval">peval:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   20.393</td>
+<td class="bar"><div class="larceny" style="width: 56%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   22.552</td>
+<td class="bar"><div class="larceny" style="width: 51%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   22.831</td>
+<td class="bar"><div class="larceny" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   25.487</td>
+<td class="bar"><div class="larceny" style="width: 45%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    22.58</td>
+<td class="bar"><div class="larceny" style="width: 51%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   26.096</td>
+<td class="bar"><div class="larceny" style="width: 44%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   44.013</td>
+<td class="bar"><div class="petit" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   58.266</td>
+<td class="bar"><div class="chicken" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   62.522</td>
+<td class="bar"><div class="cyclone" style="width: 18%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  168.986</td>
+<td class="bar"><div class="gauche" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  263.491</td>
+<td class="bar"><div class="kawa" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  471.893</td>
+<td class="bar"><div class="picrin" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   11.413</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  120.339</td>
+<td class="bar"><div class="sagittarius" style="width: 9%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#primes">primes:10000:1000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    9.799</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   10.318</td>
+<td class="bar"><div class="larceny" style="width: 95%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   12.953</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   13.182</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   12.199</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   12.711</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   18.131</td>
+<td class="bar"><div class="petit" style="width: 54%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   65.557</td>
+<td class="bar"><div class="chibi" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   40.898</td>
+<td class="bar"><div class="chicken" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   54.257</td>
+<td class="bar"><div class="cyclone" style="width: 18%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   82.405</td>
+<td class="bar"><div class="gauche" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   12.019</td>
+<td class="bar"><div class="plt" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   64.712</td>
+<td class="bar"><div class="sagittarius" style="width: 15%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#quicksort">quicksort:10000:5000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    8.481</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    8.731</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   10.382</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   10.313</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   10.256</td>
+<td class="bar"><div class="larceny" style="width: 83%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   10.281</td>
+<td class="bar"><div class="larceny" style="width: 82%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   16.983</td>
+<td class="bar"><div class="petit" style="width: 50%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  350.713</td>
+<td class="bar"><div class="chibi" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   35.897</td>
+<td class="bar"><div class="chicken" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   56.859</td>
+<td class="bar"><div class="cyclone" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   61.125</td>
+<td class="bar"><div class="gauche" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  211.961</td>
+<td class="bar"><div class="kawa" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  213.825</td>
+<td class="bar"><div class="picrin" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   20.947</td>
+<td class="bar"><div class="plt" style="width: 40%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   54.767</td>
+<td class="bar"><div class="sagittarius" style="width: 15%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#scheme">scheme:300000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   12.776</td>
+<td class="bar"><div class="larceny" style="width: 75%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    11.93</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   12.759</td>
+<td class="bar"><div class="larceny" style="width: 75%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   12.129</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   12.264</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   12.014</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   27.764</td>
+<td class="bar"><div class="petit" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  229.427</td>
+<td class="bar"><div class="chibi" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   48.967</td>
+<td class="bar"><div class="chicken" style="width: 20%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   29.587</td>
+<td class="bar"><div class="cyclone" style="width: 32%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   77.845</td>
+<td class="bar"><div class="gauche" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  250.409</td>
+<td class="bar"><div class="kawa" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    9.603</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   75.263</td>
+<td class="bar"><div class="sagittarius" style="width: 13%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#slatex">slatex:500</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    4.797</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    5.108</td>
+<td class="bar"><div class="larceny" style="width: 94%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    5.475</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    5.474</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    5.418</td>
+<td class="bar"><div class="larceny" style="width: 89%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    5.614</td>
+<td class="bar"><div class="larceny" style="width: 85%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    5.941</td>
+<td class="bar"><div class="petit" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   84.144</td>
+<td class="bar"><div class="chibi" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>    7.475</td>
+<td class="bar"><div class="chicken" style="width: 64%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    5.391</td>
+<td class="bar"><div class="cyclone" style="width: 89%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+<td>  595.803</td>
+<td class="bar"><div class="foment" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   12.662</td>
+<td class="bar"><div class="gauche" style="width: 38%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   19.566</td>
+<td class="bar"><div class="kawa" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   13.524</td>
+<td class="bar"><div class="plt" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>    12.68</td>
+<td class="bar"><div class="sagittarius" style="width: 38%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#nboyer">nboyer:6:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    8.801</td>
+<td class="bar"><div class="larceny" style="width: 93%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   30.503</td>
+<td class="bar"><div class="larceny" style="width: 27%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    8.192</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   35.733</td>
+<td class="bar"><div class="larceny" style="width: 23%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   11.833</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   39.478</td>
+<td class="bar"><div class="larceny" style="width: 21%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   15.675</td>
+<td class="bar"><div class="petit" style="width: 52%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   88.409</td>
+<td class="bar"><div class="chibi" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   55.358</td>
+<td class="bar"><div class="chicken" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   28.226</td>
+<td class="bar"><div class="cyclone" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    32.36</td>
+<td class="bar"><div class="gauche" style="width: 25%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   27.013</td>
+<td class="bar"><div class="plt" style="width: 30%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   33.503</td>
+<td class="bar"><div class="sagittarius" style="width: 24%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#sboyer">sboyer:6:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>     5.68</td>
+<td class="bar"><div class="larceny" style="width: 89%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    8.191</td>
+<td class="bar"><div class="larceny" style="width: 62%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    5.756</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   10.301</td>
+<td class="bar"><div class="larceny" style="width: 49%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    5.827</td>
+<td class="bar"><div class="larceny" style="width: 87%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   11.152</td>
+<td class="bar"><div class="larceny" style="width: 45%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   12.337</td>
+<td class="bar"><div class="petit" style="width: 41%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   78.903</td>
+<td class="bar"><div class="chibi" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   23.142</td>
+<td class="bar"><div class="chicken" style="width: 22%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    27.67</td>
+<td class="bar"><div class="cyclone" style="width: 18%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   33.995</td>
+<td class="bar"><div class="gauche" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    5.072</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   34.772</td>
+<td class="bar"><div class="sagittarius" style="width: 15%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#gcbench">gcbench:20:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.412</td>
+<td class="bar"><div class="larceny" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   22.135</td>
+<td class="bar"><div class="larceny" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   12.117</td>
+<td class="bar"><div class="larceny" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   23.071</td>
+<td class="bar"><div class="larceny" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   11.667</td>
+<td class="bar"><div class="larceny" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   23.561</td>
+<td class="bar"><div class="larceny" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   11.921</td>
+<td class="bar"><div class="petit" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>     6.88</td>
+<td class="bar"><div class="chicken" style="width: 23%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   11.405</td>
+<td class="bar"><div class="cyclone" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   18.255</td>
+<td class="bar"><div class="gauche" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>    6.598</td>
+<td class="bar"><div class="kawa" style="width: 24%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>    1.587</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  109.319</td>
+<td class="bar"><div class="sagittarius" style="width: 1%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#mperm">mperm:30:10:4:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   11.004</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   32.536</td>
+<td class="bar"><div class="larceny" style="width: 34%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   11.043</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    31.19</td>
+<td class="bar"><div class="larceny" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   11.298</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   31.675</td>
+<td class="bar"><div class="larceny" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   13.868</td>
+<td class="bar"><div class="petit" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   186.94</td>
+<td class="bar"><div class="chibi" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   70.256</td>
+<td class="bar"><div class="chicken" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   35.339</td>
+<td class="bar"><div class="cyclone" style="width: 31%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    33.49</td>
+<td class="bar"><div class="gauche" style="width: 33%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>  148.002</td>
+<td class="bar"><div class="kawa" style="width: 7%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   68.747</td>
+<td class="bar"><div class="plt" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   42.898</td>
+<td class="bar"><div class="sagittarius" style="width: 26%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#equal">equal:100:100:9:2000:5000:10000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.263</td>
+<td class="bar"><div class="larceny" style="width: 4%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   13.032</td>
+<td class="bar"><div class="larceny" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    7.889</td>
+<td class="bar"><div class="larceny" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    8.132</td>
+<td class="bar"><div class="larceny" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    7.671</td>
+<td class="bar"><div class="larceny" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    7.844</td>
+<td class="bar"><div class="larceny" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   21.421</td>
+<td class="bar"><div class="petit" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    0.427</td>
+<td class="bar"><div class="cyclone" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   53.931</td>
+<td class="bar"><div class="gauche" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   16.894</td>
+<td class="bar"><div class="plt" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   53.769</td>
+<td class="bar"><div class="sagittarius" style="width: 1%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#bv2string">bv2string:2000:2000:100</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   13.813</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   13.791</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   14.778</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   15.013</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   14.961</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   15.044</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   19.135</td>
+<td class="bar"><div class="petit" style="width: 53%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   27.772</td>
+<td class="bar"><div class="chibi" style="width: 37%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>   36.417</td>
+<td class="bar"><div class="chicken" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   22.743</td>
+<td class="bar"><div class="cyclone" style="width: 45%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    38.89</td>
+<td class="bar"><div class="gauche" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+<td>   75.874</td>
+<td class="bar"><div class="kawa" style="width: 13%">&nbsp;</td>
+</tr>
+<tr>
+<td>Picrin</td>
+<td>  437.468</td>
+<td class="bar"><div class="picrin" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Racket</td>
+<td>   10.224</td>
+<td class="bar"><div class="plt" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   50.591</td>
+<td class="bar"><div class="sagittarius" style="width: 20%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#dderiv">dderiv:20000000</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.063</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   10.156</td>
+<td class="bar"><div class="larceny" style="width: 99%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   14.504</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   14.293</td>
+<td class="bar"><div class="larceny" style="width: 70%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   13.662</td>
+<td class="bar"><div class="larceny" style="width: 74%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   13.945</td>
+<td class="bar"><div class="larceny" style="width: 72%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   24.821</td>
+<td class="bar"><div class="petit" style="width: 41%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  219.112</td>
+<td class="bar"><div class="chibi" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   63.778</td>
+<td class="bar"><div class="gauche" style="width: 16%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   70.483</td>
+<td class="bar"><div class="sagittarius" style="width: 14%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#bibfreq">bibfreq:20</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    12.81</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   16.143</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   14.273</td>
+<td class="bar"><div class="larceny" style="width: 90%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   16.254</td>
+<td class="bar"><div class="larceny" style="width: 79%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   14.725</td>
+<td class="bar"><div class="larceny" style="width: 87%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   17.078</td>
+<td class="bar"><div class="larceny" style="width: 75%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   19.297</td>
+<td class="bar"><div class="petit" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   19.328</td>
+<td class="bar"><div class="gauche" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>    31.39</td>
+<td class="bar"><div class="sagittarius" style="width: 41%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#bibfreq2">bibfreq2:20</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   12.806</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   16.079</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   14.178</td>
+<td class="bar"><div class="larceny" style="width: 90%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   17.778</td>
+<td class="bar"><div class="larceny" style="width: 72%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   14.608</td>
+<td class="bar"><div class="larceny" style="width: 88%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   16.482</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   19.387</td>
+<td class="bar"><div class="petit" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   19.453</td>
+<td class="bar"><div class="gauche" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   32.691</td>
+<td class="bar"><div class="sagittarius" style="width: 39%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#hashtable0">hashtable0:1000000:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   11.392</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   14.047</td>
+<td class="bar"><div class="larceny" style="width: 78%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   13.771</td>
+<td class="bar"><div class="larceny" style="width: 80%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   18.587</td>
+<td class="bar"><div class="petit" style="width: 59%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   31.558</td>
+<td class="bar"><div class="chibi" style="width: 35%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   11.001</td>
+<td class="bar"><div class="gauche" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   11.871</td>
+<td class="bar"><div class="sagittarius" style="width: 93%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#listsort">listsort:0:1114111:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.966</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   14.178</td>
+<td class="bar"><div class="larceny" style="width: 77%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   16.398</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   19.465</td>
+<td class="bar"><div class="larceny" style="width: 56%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   16.564</td>
+<td class="bar"><div class="larceny" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   19.809</td>
+<td class="bar"><div class="larceny" style="width: 55%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   19.596</td>
+<td class="bar"><div class="petit" style="width: 56%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>  183.387</td>
+<td class="bar"><div class="cyclone" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  104.814</td>
+<td class="bar"><div class="gauche" style="width: 10%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   86.552</td>
+<td class="bar"><div class="sagittarius" style="width: 13%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#vecsort">vecsort:0:1114111:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   11.523</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   11.619</td>
+<td class="bar"><div class="larceny" style="width: 99%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   16.014</td>
+<td class="bar"><div class="larceny" style="width: 72%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   17.033</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   15.897</td>
+<td class="bar"><div class="larceny" style="width: 72%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   17.118</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    20.21</td>
+<td class="bar"><div class="petit" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   237.23</td>
+<td class="bar"><div class="chibi" style="width: 5%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   85.091</td>
+<td class="bar"><div class="cyclone" style="width: 14%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   99.891</td>
+<td class="bar"><div class="gauche" style="width: 12%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   78.096</td>
+<td class="bar"><div class="sagittarius" style="width: 15%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#list">list:9:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    6.771</td>
+<td class="bar"><div class="larceny" style="width: 41%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    7.112</td>
+<td class="bar"><div class="larceny" style="width: 39%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    9.358</td>
+<td class="bar"><div class="larceny" style="width: 29%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    9.828</td>
+<td class="bar"><div class="larceny" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    8.749</td>
+<td class="bar"><div class="larceny" style="width: 31%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    9.036</td>
+<td class="bar"><div class="larceny" style="width: 30%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    9.851</td>
+<td class="bar"><div class="petit" style="width: 28%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>   14.165</td>
+<td class="bar"><div class="chibi" style="width: 19%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>    2.752</td>
+<td class="bar"><div class="cyclone" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>    4.569</td>
+<td class="bar"><div class="gauche" style="width: 60%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   13.849</td>
+<td class="bar"><div class="sagittarius" style="width: 20%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#ilist">ilist:9:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   35.656</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   39.846</td>
+<td class="bar"><div class="larceny" style="width: 89%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   50.954</td>
+<td class="bar"><div class="larceny" style="width: 70%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   54.454</td>
+<td class="bar"><div class="larceny" style="width: 65%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   51.589</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   51.288</td>
+<td class="bar"><div class="larceny" style="width: 70%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   73.953</td>
+<td class="bar"><div class="petit" style="width: 48%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   39.128</td>
+<td class="bar"><div class="gauche" style="width: 91%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#rlist">rlist:8:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    5.412</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    5.527</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    8.012</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    8.049</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    7.814</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    7.817</td>
+<td class="bar"><div class="larceny" style="width: 69%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   12.251</td>
+<td class="bar"><div class="petit" style="width: 44%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  182.976</td>
+<td class="bar"><div class="chibi" style="width: 3%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   92.189</td>
+<td class="bar"><div class="sagittarius" style="width: 6%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#vector">vector:9:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    7.064</td>
+<td class="bar"><div class="larceny" style="width: 70%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    7.347</td>
+<td class="bar"><div class="larceny" style="width: 67%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>     5.08</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    5.263</td>
+<td class="bar"><div class="larceny" style="width: 93%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    4.911</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>     5.43</td>
+<td class="bar"><div class="larceny" style="width: 90%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   11.322</td>
+<td class="bar"><div class="petit" style="width: 43%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   12.271</td>
+<td class="bar"><div class="cyclone" style="width: 40%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   11.784</td>
+<td class="bar"><div class="gauche" style="width: 42%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#set">set:7:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   24.492</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   33.954</td>
+<td class="bar"><div class="larceny" style="width: 72%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   44.608</td>
+<td class="bar"><div class="larceny" style="width: 55%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   46.062</td>
+<td class="bar"><div class="larceny" style="width: 53%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   42.772</td>
+<td class="bar"><div class="larceny" style="width: 57%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   44.366</td>
+<td class="bar"><div class="larceny" style="width: 55%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   40.759</td>
+<td class="bar"><div class="petit" style="width: 60%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  557.604</td>
+<td class="bar"><div class="sagittarius" style="width: 4%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#charset">charset:100</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   14.647</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   14.833</td>
+<td class="bar"><div class="larceny" style="width: 99%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   23.124</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   22.944</td>
+<td class="bar"><div class="larceny" style="width: 64%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   22.415</td>
+<td class="bar"><div class="larceny" style="width: 65%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   21.429</td>
+<td class="bar"><div class="larceny" style="width: 68%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   29.668</td>
+<td class="bar"><div class="petit" style="width: 49%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   34.454</td>
+<td class="bar"><div class="gauche" style="width: 43%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   34.603</td>
+<td class="bar"><div class="sagittarius" style="width: 42%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#stream">stream:200:1</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   19.314</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   19.855</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   30.606</td>
+<td class="bar"><div class="larceny" style="width: 63%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   31.441</td>
+<td class="bar"><div class="larceny" style="width: 61%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   29.786</td>
+<td class="bar"><div class="larceny" style="width: 65%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   31.308</td>
+<td class="bar"><div class="larceny" style="width: 62%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   43.859</td>
+<td class="bar"><div class="petit" style="width: 44%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  301.441</td>
+<td class="bar"><div class="chibi" style="width: 6%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  129.498</td>
+<td class="bar"><div class="gauche" style="width: 15%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#lseq">lseq:200:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   10.015</td>
+<td class="bar"><div class="larceny" style="width: 99%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    9.958</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    11.46</td>
+<td class="bar"><div class="larceny" style="width: 87%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   11.637</td>
+<td class="bar"><div class="larceny" style="width: 86%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   12.274</td>
+<td class="bar"><div class="larceny" style="width: 81%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   11.854</td>
+<td class="bar"><div class="larceny" style="width: 84%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   33.115</td>
+<td class="bar"><div class="petit" style="width: 30%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  482.384</td>
+<td class="bar"><div class="chibi" style="width: 2%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>  126.266</td>
+<td class="bar"><div class="gauche" style="width: 8%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  168.039</td>
+<td class="bar"><div class="sagittarius" style="width: 6%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#generator">generator:200:10</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>    4.415</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>    4.557</td>
+<td class="bar"><div class="larceny" style="width: 97%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>    5.804</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>    6.101</td>
+<td class="bar"><div class="larceny" style="width: 72%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>    6.014</td>
+<td class="bar"><div class="larceny" style="width: 73%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>    5.841</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>    16.98</td>
+<td class="bar"><div class="petit" style="width: 26%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+<td>  302.285</td>
+<td class="bar"><div class="chibi" style="width: 1%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+<td>   46.455</td>
+<td class="bar"><div class="cyclone" style="width: 10%">&nbsp;</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+<td>   48.551</td>
+<td class="bar"><div class="gauche" style="width: 9%">&nbsp;</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>  154.394</td>
+<td class="bar"><div class="sagittarius" style="width: 3%">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="benchmark" colspan="3"><a href="../benchmarksAboutR7.html#text">text:5</a></td>
+</tr>
+<tr>
+<td>Larceny2.0</td>
+<td>   13.882</td>
+<td class="bar"><div class="larceny" style="width: 100%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny2.0regional</td>
+<td>   14.127</td>
+<td class="bar"><div class="larceny" style="width: 98%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4</td>
+<td>   18.351</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.4regional</td>
+<td>   19.131</td>
+<td class="bar"><div class="larceny" style="width: 73%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3</td>
+<td>   18.257</td>
+<td class="bar"><div class="larceny" style="width: 76%">&nbsp;</td>
+</tr>
+<tr>
+<td>Larceny1.3regional</td>
+<td>   18.909</td>
+<td class="bar"><div class="larceny" style="width: 73%">&nbsp;</td>
+</tr>
+<tr>
+<td>Petit Larceny2.0</td>
+<td>   20.962</td>
+<td class="bar"><div class="petit" style="width: 66%">&nbsp;</td>
+</tr>
+<tr>
+<td>Chibi</td>
+</tr>
+<tr>
+<td>Chicken</td>
+</tr>
+<tr>
+<td>Cyclone</td>
+</tr>
+<tr>
+<td>Foment</td>
+</tr>
+<tr>
+<td>Gauche</td>
+</tr>
+<tr>
+<td>Kawa</td>
+</tr>
+<tr>
+<td>Picrin</td>
+</tr>
+<tr>
+<td>Racket</td>
+</tr>
+<tr>
+<td>Sagittarius</td>
+<td>   25.882</td>
+<td class="bar"><div class="sagittarius" style="width: 54%">&nbsp;</td>
+</tr>
+
+</table>
