@@ -40,14 +40,14 @@
 
 <div class="entry">
 <p>
-<strong>Larceny v1.3, "Grain Alcohol and Rainwater", 6 August 2017</strong>
+<strong>Larceny v2.0, "Hi There!", 21 November 2026</strong>
 </p>
 <p>
 <strong>Release notes</strong>
 </p>
 <ul>
 <li>Please <a href="https://github.com/larcenists/larceny/blob/master/README-FIRST.txt">read this first</a>.</li>
-<li><a href="doc.html">Larceny User's Manual</a></li>
+<li><a href="doc.html">Larceny's User Manual</a></li>
 <!-- 
 <li>In R5RS mode, the <code>help</code> procedure may be helpful.
     It can be called with no arguments.</li>
@@ -62,13 +62,8 @@
 
 <div class="entry">
 <p>
-Larceny/IA32 runs on Intel IA32 and compatible (x86, x64) architectures.
-Larceny/ARM runs on ARMv7 and compatible (ARMv8) architectures.
-Larceny/IA32 is prebuilt for Mac OS X, Linux, and Windows;
-Larceny/ARM is prebuilt for Linux ARM.
-Both Larceny/IA32 and Larceny/ARM can be built from source for these
-operating systems, and can probably be built from source for similar
-operating systems.
+  Larceny v2.0 runs on M-series Apple silicon under macOS
+  and on x86-compatible processors under Linux.
 </p>
 </div>
 </div>
@@ -80,50 +75,175 @@ operating systems.
 <div class="entry">
 
 <ul>
-<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-linux86.tar.gz">
-    prebuilt for Linux86/IA32</a>;
-    gzip'ed tar file (8 MBy), no source
+<li><a href="LarcenyReleases/larceny-2.0-bin-native-ARM-macos.tgz">
+    v2.0 prebuilt for M-series Apple silicon running macOS</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>sha256:5aec34b3aa949a4f592b006da2d1c681ff43b2af0d0e16e1ccb7ee2520392360</small></span>
 </li>
-<li><a href="LarcenyReleases/larceny-1.3-bin-native-armv7l-linux.tar.gz">
-    prebuilt for Linux/armv7l</a>;
-    gzip'ed tar file (8 MBy), no source
+<li><a href="LarcenyReleases/larceny-2.0-bin-native-x86-linux.tgz">
+    v2.0 prebuilt for x86-compatible processors running Linux</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>sha256:be7335dad6ec487f804fc1107a2bced27a4867ac1c1de88e84df5c3e83754386</small></span>
 </li>
-<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-macosx.tgz">
-    prebuilt for Macintosh OS X/IA32</a>
+<li><a href="LarcenyReleases/larceny-2.0-src.tgz">
+    v2.0 source only</a>;
+    gzip'ed tar file<br />
+    <span style="color: gray"><small>sha256:f374263b8b5f72ae8c87c1ab9cae1e1e3cfd25de7d34b43a505f83b99af42de3</small></span>
 </li>
-<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-win32.zip">
-    prebuilt for Windows (Vista or later)</a>;
-    zip file (8 MBy), no source
-</li>
-<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-win32.tar.gz">
-    prebuilt for Windows (Vista or later)</a>;
-    gzip'ed tar file (8 MBy), no source
-</li>
-<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-winXP.zip">
-    prebuilt for Windows XP (pre-DEP)</a>;
-    zip file (8 MBy), no source
-</li>
-<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-winXP.tar.gz">
-    prebuilt for Windows XP (pre-DEP)</a>;
-    gzip'ed tar file (8 MBy), no source
-</li>
-<li><a href="LarcenyReleases/larceny-1.3-src.tar.gz">
-    source only</a>;
-    gzip'ed tar file (14 MBy)
-</li>
-<li><a href="LarcenyReleases/larceny-1.3-src.zip">
-    source only</a>;
-    zip file (15 MBy)
+<li><a href="LarcenyReleases/larceny-2.0-src.zip">
+    v2.0 source only</a>;
+    zip file<br />
+    <span style="color: gray"><small>sha256:c76976343fb1256926af3688f0df89523d94575e56ac142381753d3fc20b63d9</small></span>
 </li>
 </ul>
 
 </div>
 
+<h2 class="title">32-bit Downloads</h2>
+
+<p>
+Until Larceny v2.0, Larceny was a 32-bit implementation that
+ran in 32-bit mode even on 64-bit processors.
+All downloads listed below are 32-bit versions of Larceny.
+</p>
+
+<div class="entry">
+<p>
+<strong>Larceny v1.5, "Hair Mussed", 17 November 2026</strong> <br />
+<strong>Larceny v1.4, "Group Commander Mandrake", 16 November 2026</strong> <br />
+</p>
+</div>
+
+<p>
+Larceny v1.4 is likely to be the last version of Larceny
+that does not include code written with the assistance of
+AI tools.
+Larceny v1.5 fixes some latent bugs in v1.4 that were
+found and fixed with help from Anthropic's Claude 5.5.
+</p>
+
+<p>
+Larceny v1.5 and v1.4
+run on Intel IA32 and compatible (x86, x64) architectures,
+provided the necessary 32-bit libraries have been installed.
+Both are prebuilt for Linux.
+</p>
+
+<div class="entry">
+
+<ul>
+<li><a href="LarcenyReleases/larceny-1.5-bin-native-ia32-linux.tar.gz">
+    v1.5 prebuilt for Linux86/IA32</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>sha256:3e29f870ee49ab1ecac91fc55f25473b7bc6f2f05541ce9911aa97a94cde0328</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.4-bin-native-ia32-linux.tar.gz">
+    v1.4 prebuilt for Linux86/IA32</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>sha256:ef29322e92fc0796f92121e9c13736f862a62032912f28ae7a80f629c64c7d73</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.5-src.tar.gz">
+    v1.5 source only</a>;
+    gzip'ed tar file <br />
+    <span style="color: gray"><small>sha256:b425ccbc09ee13c9afce4e9a248f3af340cf14a93c1dcb3a551529d3a7c7bab2</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.5-src.zip">
+    v1.5 source only</a>;
+    zip file <br />
+    <span style="color: gray"><small>sha256:0dedf5b836c55dade0cf62c9d1a5c1d76f97ba8be24c562ebb15de82a952db7c</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.4-src.tar.gz">
+    v1.4 source only</a>;
+    gzip'ed tar file <br />
+    <span style="color: gray"><small>sha256:296022b33917c676f79ebe454d5e68c58b1c435e6c0adfdc921123a4e6b72a71</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.4-src.zip">
+    v1.4 source only</a>;
+    zip file <br />
+    <span style="color: gray"><small>sha256:82938f558066f82f4968f8bd540381050692ecdf5a72cb505312ec465ac72ac7</small></span>
+</li>
+</ul>
+</div>
+
+
 <h2 class="title">Older Downloads</h2>
+
+<div class="entry">
+<p>
+<strong>Larceny v1.3, "Grain Alcohol and Rainwater", 6 August 2017</strong>
+</p>
+</div>
+
+<p>
+v1.3 is prebuilt for Linux and for sufficiently old versions
+of several other operating systems that are not supported by
+newer versions of Larceny.
+Larceny/ARM is a variant of Larceny v1.3 that
+runs on ARMv7 and compatible (ARMv8) architectures,
+and is prebuilt for Linux ARM.
+</p>
+<!--
+<p>
+Both Larceny/IA32 and Larceny/ARM can be built from source for these
+operating systems, and can probably be built from source for similar
+operating systems.
+</p>
+-->
+
+<div class="entry">
+
+<ul>
+<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-linux86.tar.gz">
+    v1.3 prebuilt for Linux86/IA32</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>f04a63e69d6aa2dfd633a5583628d41ca545e7327ce801ba3c61bf16b7184821</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-bin-native-armv7l-linux.tar.gz">
+    v1.3 prebuilt for Linux/armv7l</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>896432a8ad69cd72e57e73d875da2a30d5f878bc54c9cb7e8bf09c45d825481c</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-macosx.tgz">
+    v1.3 prebuilt for Macintosh OS X/IA32 (until v10.14 of MacOS X)</a> <br />
+    <span style="color: gray"><small>e19fcf89b254b492b9a5db19a56462c89fa9adcfd40ca0798c5edb1f4789fc81</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-win32.zip">
+    v1.3 prebuilt for Windows (Vista or later)</a>;
+    zip file, no source <br />
+    <span style="color: gray"><small>ef1f52ffca5f6a05d54a81d92d0790773f8915f4c2c88026320e4c44cdfb1961</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-win32.tar.gz">
+    v1.3 prebuilt for Windows (Vista or later)</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>535f3a86006fc09f9c9c80a44e56429b137f6cdee08c6e30f46b6a5a068752b0</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-winXP.zip">
+    v1.3 prebuilt for Windows XP (pre-DEP)</a>;
+    zip file, no source <br />
+    <span style="color: gray"><small>cf0ea384a2bd3f1ef24fb5ad7853ebdd0199ed8f01924e3815237238902e6edc</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-bin-native-ia32-winXP.tar.gz">
+    v1.3 prebuilt for Windows XP (pre-DEP)</a>;
+    gzip'ed tar file, no source <br />
+    <span style="color: gray"><small>492b7862732ecb31a65ac6bc450f2d08202e26ae8eaecc1000d22a4b7f5ea130</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-src.tar.gz">
+    source only</a>;
+    gzip'ed tar file <br />
+    <span style="color: gray"><small>8cf3df64b652d38ebca3602e5e823000d1f4fa222179abe41aaeb1fa0e24bc33</small></span>
+</li>
+<li><a href="LarcenyReleases/larceny-1.3-src.zip">
+    source only</a>;
+    zip file <br />
+    <span style="color: gray"><small>52d0c5856e27efb12cabb9ecea3af97742ef94bfd360a81f73142d8b7d99a186</small></span>
+</li>
+</ul>
+
+</div>
 
 <p>
 Version 0.97 "Funny in the Head" is still available for two platforms
-that are not supported by version 1.3:
+that are not supported by less ancient versions of Larceny:
 </p>
 
 <ul>
@@ -141,16 +261,24 @@ that are not supported by version 1.3:
 <p>
 The
 <a href="http://sassy.sourceforge.net/">Sassy</a> 
-assembler is a large component of Larceny/IA32.
+assembler is a large component of Larceny/IA32 through v1.5.
 The Larceny development team is grateful 
 to Jonathan Kraut for developing Sassy and releasing it 
 under the LGPL.
 </p>
 
 <p>
-The new ARMv7 code generator was written by Lars T Hansen,
+The ARMv7 code generator was written by Lars T Hansen,
 who wrote Larceny's original runtime as well as the code
 generators for Sparc and IA32 processors.
+</p>
+
+<p>
+Felix S Klock II and Anthropic's Claude 5.5
+wrote the new code generators for Larceny 2.0,
+building on Hansen's code generator for ARMv7.
+Klock and Claude also converted the rest of Larceny's code base
+to run in 64-bit mode.
 </p>
 
 </div>
@@ -212,7 +340,7 @@ generators for Sparc and IA32 processors.
 </div>
 
 <p>
-Last updated 6 August 2017.
+Last updated 21 Nov 2026.
 </p -->
 
 <!-- start footer -->
