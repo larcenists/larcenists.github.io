@@ -3030,7 +3030,7 @@ exported by
 <div class="paragraph"><p><anchor id="compile-file" xreflabel="compile-file"></anchor>
 <em>Procedure <var>compile-file</var></em>
 <br />
-<code>(compile-file <em>sourcefile</em>) </code>
+<code>(compile-file <em>sourcefile</em> <em>[faslfile]</em>) </code>
 <br /></p></div>
 <div class="paragraph"><p>Compiles <em>sourcefile</em>, which must be a string naming
 a file that contains R5RS source code.
@@ -5108,7 +5108,7 @@ descriptors.</p></div>
 <div class="paragraph"><p><anchor id="make-record-type" xreflabel="make-record-type"></anchor>
 <em>Procedure <var>make-record-type</var></em>
 <br />
-<code>(make-record-type <em>type-name field-names</em>) </code>
+<code>(make-record-type <em>type-name field-names</em> <em>[parent-rtd]</em>) </code>
 <br /></p></div>
 <div class="paragraph"><p>Returns a "record-type descriptor", a value representing a new data
 type, disjoint from all others. The <em>type-name</em> argument must be a
@@ -5130,7 +5130,7 @@ the record object to be printed and an output port.</p></div>
 <div class="paragraph"><p><anchor id="record-constructor" xreflabel="record-constructor"></anchor>
 <em>Procedure <var>record-constructor</var></em>
 <br />
-<code>(record-constructor <em>rtd</em>) </code>
+<code>(record-constructor <em>rtd</em> <em>[field-names]</em>) </code>
 <br /></p></div>
 <div class="paragraph"><p>Returns a procedure for constructing new members of the type
 represented by <em>rtd.</em> The returned procedure accepts exactly as many

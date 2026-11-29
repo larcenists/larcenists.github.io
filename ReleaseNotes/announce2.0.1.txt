@@ -1,0 +1,24 @@
+[ANN] Larceny v2.0.1 "Hi There!"
+================================
+
+Larceny v2.0.1 fixes an intermittent gc bug that can occur when
+using the macOS versions of Larceny v2.0.
+
+This bug cannot occur when running under Linux.  Under macOS,
+the bug is most likely to be encountered by programs whose
+memory usage approaches a limit imposed by macOS or installed
+RAM.
+
+This bug was discovered by noonian (Jed Clinger), who is the
+most recent addition to our Larceny team.  After discovering
+the bug, he found a way to replicate it, and then worked with
+Anthropic's Claude to track it down and fix it.  (Larceny's
+garbage collectors are conscientious about returning pages of
+memory to the operating system when a program no longer needs
+as much memory as it was using previously.  When porting from
+Linux to macOS, we failed to notice that the page size used by
+current versions of macOS is larger than on Linux.)
+
+Larceny v2.0.1 also fixes a few minor bugs, adds the -V option
+of SRFI 176, and improves the expt procedure's accuracy for
+exact exponents whose numerator is 1.

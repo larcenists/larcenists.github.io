@@ -1,0 +1,55 @@
+[ANN] Larceny v2.0 "Hi There!"
+==============================
+
+We are pleased to announce that, at long last,
+
+    Larceny v2.0 ("Hi There!")
+
+is available for download at https://larcenists.org/
+
+Larceny v2.0 can be built from source, but pre-built
+binary distributions are available for
+
+    macOS machines running Apple silicon (AArch)
+    Linux machines running x86-64
+
+Larceny implements these standards:
+
+    R7RS (small), plus the Red and Tangerine libraries
+    R6RS
+    R5RS
+    way too many SRFIs to list here
+    Unicode 7.0.0
+
+Larceny's incremental compiler now generates 64-bit
+native code for both AArch and x86-64 microprocessors.
+
+Larceny v2.0 also includes an updated release of Petit
+Larceny, which translates Scheme programs and libraries
+to C code, which is then compiled to native code.
+
+Larceny offers a choice of three interchangeable garbage
+collectors: stop-and-copy, generational (default), and a
+low-latency regional collector that hardly ever has to
+perform a major collection.
+
+Most of the new code for Larceny v2.0 was written by
+Felix S Klock II, assisted by Anthropic's Claude 5.5.
+
+                        * * *
+
+We also announce updates to the 32-bit version, which
+continues to run on x86 Linux machines:
+
+    Larceny v1.4 ("Group Commander Mandrake")
+    Larceny v1.5 ("Hair Mussed")
+
+Larceny v1.4 is likely to be the last version of Larceny
+that does not include code written with the assistance of
+AI tools.
+
+Larceny v1.5 is almost the same as v1.4, but fixes a few
+bugs that were spotted by Claude 5.5.
+
+William D Clinger
+Felix S Klock II
